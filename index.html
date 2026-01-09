@@ -1,0 +1,1307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVENANT INFANT SCHOOL | Quality Christian Education</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-blue: #1e3a8a;
+            --accent-gold: #d4af37;
+            --cream-bg: #f8f5f0;
+            --light-blue: #3b82f6;
+            --dark-blue: #1e40af;
+        }
+        
+        body {
+            font-family: 'Merriweather', serif;
+            background-color: var(--cream-bg);
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+            padding: 10px 25px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--dark-blue);
+            border-color: var(--dark-blue);
+        }
+        
+        .bg-primary {
+            background-color: var(--primary-blue) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary-blue) !important;
+        }
+        
+        .bg-accent {
+            background-color: var(--accent-gold);
+        }
+        
+        .text-accent {
+            color: var(--accent-gold) !important;
+        }
+        
+        .covenant-stripe {
+            height: 8px;
+            background: linear-gradient(to right, var(--primary-blue) 33%, var(--accent-gold) 33%, var(--accent-gold) 66%, #ffffff 66%);
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .hero-carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+        
+        .carousel-item {
+            height: 100vh;
+        }
+        
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 58, 138, 0.7);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            z-index: 1;
+            color: white;
+        }
+        
+        .school-name {
+            font-size: 4.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            color: white;
+        }
+        
+        .school-subtitle {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+        }
+        
+        .motto {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
+            font-style: italic;
+            color: var(--accent-gold);
+        }
+        
+        .unique-badge {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-blue);
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .mission-vision-card {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        .navbar {
+            background-color: var(--primary-blue) !important;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: var(--primary-blue) !important;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .nav-link {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            margin: 0 10px;
+            color: white !important;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent-gold) !important;
+        }
+        
+        .contact-info {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 15px 0;
+        }
+        
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer {
+            background-color: #1e2a5c;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .image-slider-section {
+            background-color: #f0f7ff;
+        }
+        
+        .image-slider-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .image-slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .slider-image {
+            min-width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .slider-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-dot.active {
+            background-color: white;
+            transform: scale(1.2);
+        }
+        
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .slider-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .prev-btn {
+            left: 20px;
+        }
+        
+        .next-btn {
+            right: 20px;
+        }
+        
+        .location-card {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .apply-badge {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            font-weight: 600;
+        }
+        
+        .apply-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            color: var(--primary-blue);
+        }
+        
+        .mission-feature {
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .covenant-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .fee-table {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fee-header {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        .fee-row {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .fee-row:last-child {
+            border-bottom: none;
+        }
+        
+        .fee-amount {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(30, 58, 138, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .school-name {
+                font-size: 3rem;
+            }
+            
+            .school-subtitle {
+                font-size: 1.5rem;
+            }
+            
+            .motto {
+                font-size: 1.4rem;
+            }
+            
+            .slider-image {
+                height: 300px;
+            }
+            
+            .slider-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Covenant Stripe -->
+    <div class="covenant-stripe"></div>
+    
+    <!-- Contact Info Bar -->
+    <div class="contact-info">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <span><i class="fas fa-map-marker-alt me-2"></i> Nakawa Division, Mutuogo zone 4, on Nganda lane @ Covenant Presbyterian Church</span>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <span><i class="fas fa-phone me-2"></i> 
+                        <a href="tel:0774523335">0774 52 33 35</a> | 
+                        <a href="tel:0706365059">0706 365 059</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home"><span class="covenant-text">COVENANT</span> INFANT SCHOOL</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mission">Mission & Vision</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fees">Fees Structure</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#admissions">Admissions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#location">Location</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link apply-badge" href="#admissions">Apply Now!</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section with Carousel -->
+    <section id="home" class="hero-section">
+        <div class="hero-carousel">
+            <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-interval="5000">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" class="d-block w-100" alt="School Building">
+                    </div>
+                    <div class="carousel-item" data-bs-interval="5000">
+                        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2022&q=80" class="d-block w-100" alt="Classroom">
+                    </div>
+                    <div class="carousel-item" data-bs-interval="5000">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" class="d-block w-100" alt="Students Learning">
+                    </div>
+                    <div class="carousel-item" data-bs-interval="5000">
+                        <img src="https://images.unsplash.com/photo-1524178234883-043d5c3f3cf4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" class="d-block w-100" alt="Playground">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="school-name mb-3">COVENANT INFANT SCHOOL</h1>
+                    <h2 class="school-subtitle mb-4">Quality Christian Education</h2>
+                    <p class="motto">"Delight yourself in the Lord"</p>
+                    <div class="unique-badge">Biblical Foundation • Community-Based • Academic Excellence</div>
+                    <br>
+                    <a href="#admissions" class="apply-badge">Admissions Open!</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Image Slider Section -->
+    <section id="gallery" class="section-padding image-slider-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Our School Gallery</h2>
+                    <p>Take a visual tour of our campus and facilities</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="image-slider-container" data-aos="fade-up">
+                        <div class="image-slider" id="imageSlider">
+                            <!-- Images will be loaded by JavaScript -->
+                        </div>
+                        <button class="slider-btn prev-btn" id="prevBtn">❮</button>
+                        <button class="slider-btn next-btn" id="nextBtn">❯</button>
+                        <div class="slider-controls" id="sliderDots">
+                            <!-- Dots will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="gallery-grid">
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Classroom Activity">
+                            <div class="gallery-overlay">
+                                <span class="text-white"><i class="fas fa-search-plus fa-2x"></i></span>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Library">
+                            <div class="gallery-overlay">
+                                <span class="text-white"><i class="fas fa-search-plus fa-2x"></i></span>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1542744095-fcf48d80b0fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Playground">
+                            <div class="gallery-overlay">
+                                <span class="text-white"><i class="fas fa-search-plus fa-2x"></i></span>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="School Event">
+                            <div class="gallery-overlay">
+                                <span class="text-white"><i class="fas fa-search-plus fa-2x"></i></span>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Art Class">
+                            <div class="gallery-overlay">
+                                <span class="text-white"><i class="fas fa-search-plus fa-2x"></i></span>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Science Lab">
+                            <div class="gallery-overlay">
+                                <span class="text-white"><i class="fas fa-search-plus fa-2x"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">About Our School</h2>
+                    <p class="lead">A Christ-centered educational institution dedicated to nurturing young minds with a biblical foundation.</p>
+                </div>
+            </div>
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <h3>Our Philosophy</h3>
+                    <p>COVENANT INFANT SCHOOL has been established to provide quality education rooted in Christian values and biblical principles. We believe in creating a strong link between parents, teachers, and the wider community to develop an educational approach that meets the local community's needs.</p>
+                    <p>Our approach is based on true biblical experience and demand, ensuring that every child receives not only academic instruction but also spiritual guidance and moral development.</p>
+                </div>
+                <div class="col-lg-6 mb-4" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title">Quick Facts</h3>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Nursery and Primary Education</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Rooted in Biblical Principles</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Community-Based Approach</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Professional and Caring Teachers</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Focus on Discipline and Academics</li>
+                                <li class="mb-2"><i class="fas fa-check text-primary me-2"></i> Parent-Teacher-Community Partnership</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mission & Vision Section -->
+    <section id="mission" class="section-padding bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Our Mission & Vision</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3 class="card-title">Our Mission</h3>
+                            <p class="card-text">To be a link between the parents, teachers and the wider community so as to develop our own educational approach based on the local community's situation and needs which mostly are based on true biblical experience and demand.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4" data-aos="fade-left">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3 class="card-title">Our Vision</h3>
+                            <p class="card-text">To work as a team in order to promote discipline and better academic performance.</p>
+                            <div class="mt-4">
+                                <h5>Our Core Values:</h5>
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-star text-accent me-2"></i> Biblical Foundation</li>
+                                    <li><i class="fas fa-star text-accent me-2"></i> Community Partnership</li>
+                                    <li><i class="fas fa-star text-accent me-2"></i> Academic Excellence</li>
+                                    <li><i class="fas fa-star text-accent me-2"></i> Discipline and Character</li>
+                                    <li><i class="fas fa-star text-accent me-2"></i> Teamwork and Collaboration</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="mission-vision-card">
+                        <h3 class="mb-4">Our Motto</h3>
+                        <p class="display-6 text-accent">"Delight yourself in the Lord"</p>
+                        <p class="mt-3">This biblical principle guides everything we do at Covenant Infant School, ensuring that our educational approach is grounded in faith and dedicated to serving God through education.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Fees Structure Section -->
+    <section id="fees" class="section-padding">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Our School Fees Structure</h2>
+                    <p>Affordable quality education with a biblical foundation</p>
+                </div>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="fee-table" data-aos="fade-up">
+                        <div class="fee-header text-center">
+                            <h4 class="mb-0">ANNUAL SCHOOL FEES</h4>
+                        </div>
+                        <div class="p-4">
+                            <div class="fee-row d-flex justify-content-between">
+                                <div>
+                                    <h5 class="mb-1">NURSERY</h5>
+                                    <p class="text-muted mb-0">Early childhood education with biblical foundation</p>
+                                </div>
+                                <div class="fee-amount">250,000 UGX</div>
+                            </div>
+                            <div class="fee-row d-flex justify-content-between">
+                                <div>
+                                    <h5 class="mb-1">LOWER PRIMARY</h5>
+                                    <p class="text-muted mb-0">Primary 1-3 with comprehensive curriculum</p>
+                                </div>
+                                <div class="fee-amount">500,000 UGX</div>
+                            </div>
+                            <div class="fee-row d-flex justify-content-between">
+                                <div>
+                                    <h5 class="mb-1">UPPER PRIMARY</h5>
+                                    <p class="text-muted mb-0">Primary 4-7 preparing for secondary education</p>
+                                </div>
+                                <div class="fee-amount">350,000 UGX</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5">
+                        <div class="card bg-light">
+                            <div class="card-body p-4">
+                                <h4 class="card-title">Admission Fees & Requirements</h4>
+                                <p>For detailed information about admission fees, requirements, and enrollment process, please contact us directly. We offer a simple and straightforward admission process.</p>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <h5>What's Included:</h5>
+                                        <ul>
+                                            <li>Quality tuition with biblical integration</li>
+                                            <li>Basic learning materials</li>
+                                            <li>Spiritual and moral guidance</li>
+                                            <li>Community-based activities</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5>Additional Information:</h5>
+                                        <ul>
+                                            <li>Sibling discounts available</li>
+                                            <li>Flexible payment plans</li>
+                                            <li>Community scholarship opportunities</li>
+                                            <li>Transparent fee structure</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Admissions Section -->
+    <section id="admissions" class="section-padding bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Admissions</h2>
+                    <p>Begin your child's educational journey with us</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h3 class="card-title">Why Choose Covenant Infant School?</h3>
+                            <div class="mission-feature">
+                                <h5>Biblical Foundation</h5>
+                                <p>Education based on true biblical experience and principles</p>
+                            </div>
+                            <div class="mission-feature">
+                                <h5>Community-Based Approach</h5>
+                                <p>Strong link between parents, teachers, and the wider community</p>
+                            </div>
+                            <div class="mission-feature">
+                                <h5>Discipline & Academic Excellence</h5>
+                                <p>Focused on promoting discipline and better academic performance</p>
+                            </div>
+                            <div class="mission-feature">
+                                <h5>Affordable Quality Education</h5>
+                                <p>Pocket-friendly fees without compromising on quality</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-left">
+                    <div class="card h-100">
+                        <div class="card-body p-4">
+                            <h3 class="card-title">Admission Process</h3>
+                            <div class="mb-4">
+                                <h5>Step 1: Inquiry</h5>
+                                <p>Contact us via phone, WhatsApp, or visit our campus to learn more about our programs and fees.</p>
+                            </div>
+                            <div class="mb-4">
+                                <h5>Step 2: Application</h5>
+                                <p>Complete the application form and submit required documents including birth certificate and previous school reports (if applicable).</p>
+                            </div>
+                            <div class="mb-4">
+                                <h5>Step 3: Assessment</h5>
+                                <p>Simple assessment to determine the appropriate class level for your child.</p>
+                            </div>
+                            <div class="mb-4">
+                                <h5>Step 4: Enrollment</h5>
+                                <p>Complete enrollment by paying required fees and obtaining school uniform and materials.</p>
+                            </div>
+                            <a href="#contact" class="btn btn-primary w-100">Start Your Application</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Location Section -->
+    <section id="location" class="section-padding">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Our Location</h2>
+                    <p>Find us at our convenient location</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4" data-aos="fade-right">
+                    <div class="location-card">
+                        <h3 class="mb-4"><i class="fas fa-map-marker-alt me-2"></i> How to Find Us</h3>
+                        <h4 class="mb-3">Nakawa Division, Mutuogo zone 4</h4>
+                        <p class="lead">On Nganda lane @ Covenant Presbyterian Church</p>
+                        
+                        <div class="mt-4">
+                            <h5>Landmarks:</h5>
+                            <ul>
+                                <li>Located at Covenant Presbyterian Church</li>
+                                <li>Nakawa Division, Mutuogo zone 4</li>
+                                <li>On Nganda lane</li>
+                                <li>Easily accessible from main Nakawa roads</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h5>Transport:</h5>
+                            <p>Easily accessible by public and private transport. Ample space available for parents and visitors.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mb-4" data-aos="fade-left">
+                    <div class="card h-100">
+                        <div class="card-body p-0">
+                            <div class="embed-responsive embed-responsive-21by9">
+                                <iframe 
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63820.31774292005!2d32.6039352!3d0.34701999999999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbb6c8f4c3c7d%3A0x8b1c7b1c0c0c0c0c!2sNakawa%2C%20Kampala%2C%20Uganda!5e0!3m2!1sen!2sus!4v1699372372460!5m2!1sen!2sus" 
+                                    width="100%" 
+                                    height="400" 
+                                    style="border:0;" 
+                                    allowfullscreen="" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="card bg-primary text-white">
+                        <div class="card-body p-5">
+                            <h3 class="card-title">Visit Our Campus!</h3>
+                            <p class="card-text">We welcome prospective parents and students for tours during school hours. Come see our facilities, meet our staff, and experience our community-based approach to education.</p>
+                            <a href="#contact" class="btn btn-light btn-lg mt-3">Schedule a Visit</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-6 mx-auto text-center">
+                    <h2 class="section-title">Contact Us</h2>
+                    <p>Get in touch for admissions, inquiries, or school tours</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-lg-8 mb-4" data-aos="fade-right">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title mb-4">Send us a Message</h3>
+                            <form id="contactForm">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="name" class="form-label">Your Name</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="email" class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="email">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Phone Number *</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <select class="form-control" id="subject" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="Admissions">Admissions Inquiry</option>
+                                        <option value="Fees">Fee Structure Inquiry</option>
+                                        <option value="School Tour">Schedule School Tour</option>
+                                        <option value="Employment">Employment Opportunities</li>
+                                        <option value="Other">Other Inquiry</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4" data-aos="fade-left">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <h3 class="card-title mb-4">Contact Information</h3>
+                            <div class="d-flex mb-4">
+                                <i class="fas fa-map-marker-alt text-primary me-3 mt-1"></i>
+                                <div>
+                                    <h5>Address</h5>
+                                    <p>Nakawa Division, Mutuogo zone 4<br>On Nganda lane @ Covenant Presbyterian Church</p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-4">
+                                <i class="fas fa-phone text-primary me-3 mt-1"></i>
+                                <div>
+                                    <h5>Phone Numbers</h5>
+                                    <p>
+                                        <a href="tel:0774523335">0774 52 33 35</a><br>
+                                        <a href="tel:0706365059">0706 365 059</a><br>
+                                        WhatsApp: <a href="https://wa.me/256772063237">+256 772 063 237</a>
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="d-flex mb-4">
+                                <i class="fas fa-envelope text-primary me-3 mt-1"></i>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p><a href="mailto:">Papita Piano Keyboard Chance</a></p>
+                                </div>
+                            </div>
+                            <div class="d-flex">
+                                <i class="fas fa-clock text-primary me-3 mt-1"></i>
+                                <div>
+                                    <h5>School Hours</h5>
+                                    <p>Monday - Friday: 7:30 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <h3><span class="covenant-text">COVENANT</span> INFANT SCHOOL</h3>
+                    <p class="mt-3">"Delight yourself in the Lord"</p>
+                    <p>Nakawa Division, Mutuogo zone 4<br>On Nganda lane @ Covenant Presbyterian Church</p>
+                    <div class="mt-3">
+                        <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="https://wa.me/256772063237" class="me-3"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#mission">Mission & Vision</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#fees">Fees Structure</a></li>
+                        <li><a href="#location">Location</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Nakawa Division, Mutuogo zone 4</li>
+                        <li><i class="fas fa-phone me-2"></i> 0774 52 33 35</li>
+                        <li><i class="fas fa-phone me-2"></i> 0706 365 059</li>
+                        <li><i class="fab fa-whatsapp me-2"></i> +256 772 063 237</li>
+                        <li><i class="fas fa-envelope me-2"></i> Papita Piano Keyboard Chance</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h5>School Programs</h5>
+                    <ul class="list-unstyled">
+                        <li>Nursery School</li>
+                        <li>Lower Primary (P1-P3)</li>
+                        <li>Upper Primary (P4-P7)</li>
+                        <li>Biblical Studies Integration</li>
+                        <li>Community-Based Learning</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2023 COVENANT INFANT SCHOOL. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>Delight yourself in the Lord - Psalm 37:4</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/256772063237" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            Swal.fire({
+                title: 'Message Sent!',
+                text: 'Thank you for your message. We will get back to you soon.',
+                icon: 'success',
+                confirmButtonText: 'OK',
+                confirmButtonColor: '#1e3a8a'
+            });
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Custom Image Slider
+        const sliderImages = [
+            'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1524178234883-043d5c3f3cf4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+            'https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80'
+        ];
+        
+        let currentSlide = 0;
+        const slider = document.getElementById('imageSlider');
+        const dotsContainer = document.getElementById('sliderDots');
+        
+        // Initialize slider
+        function initSlider() {
+            // Add images to slider
+            sliderImages.forEach((image, index) => {
+                const imgElement = document.createElement('img');
+                imgElement.src = image;
+                imgElement.alt = `School Image ${index + 1}`;
+                imgElement.className = 'slider-image';
+                slider.appendChild(imgElement);
+                
+                // Create dots
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${index === 0 ? 'active' : ''}`;
+                dot.dataset.index = index;
+                dot.addEventListener('click', () => goToSlide(index));
+                dotsContainer.appendChild(dot);
+            });
+            
+            // Auto slide
+            setInterval(nextSlide, 5000);
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % sliderImages.length;
+            updateSlider();
+        }
+        
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + sliderImages.length) % sliderImages.length;
+            updateSlider();
+        }
+        
+        function updateSlider() {
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update active dot
+            document.querySelectorAll('.slider-dot').forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+        
+        // Initialize slider when page loads
+        document.addEventListener('DOMContentLoaded', initSlider);
+        
+        // Add event listeners to slider buttons
+        document.getElementById('prevBtn').addEventListener('click', prevSlide);
+        document.getElementById('nextBtn').addEventListener('click', nextSlide);
+        
+        // Gallery image click handler
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const imgSrc = this.querySelector('img').src;
+                Swal.fire({
+                    imageUrl: imgSrc,
+                    imageAlt: 'School Gallery Image',
+                    showCloseButton: true,
+                    showConfirmButton: false,
+                    background: 'var(--cream-bg)',
+                    width: '80%',
+                    padding: '0'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
